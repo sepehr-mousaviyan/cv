@@ -1,120 +1,37 @@
-# CV Website
+# Sepehr Mousaviyan - Personal Website
 
-A professional CV website that displays LaTeX content from Overleaf using GitHub Pages.
+A modern, responsive personal website showcasing research, education, experience, and projects. Built with vanilla HTML, CSS, and JavaScript.
 
-## 🚀 Quick Start
+## 🚀 Features
 
-### 1. Set up GitHub Repository
-
-1. Create a new repository on GitHub (e.g., `cv-website`)
-2. Upload all the files from this project to your repository
-3. Enable GitHub Pages in your repository settings:
-   - Go to Settings → Pages
-   - Source: Deploy from a branch
-   - Branch: `main` or `master`
-   - Folder: `/ (root)`
-
-### 2. Configure Your Overleaf Integration
-
-**Option A: Direct LaTeX File (Recommended)**
-
-1. In your Overleaf project, go to Menu → Download → Source
-2. Upload the downloaded `.tex` file to your GitHub repository
-3. Update the `CONFIG` object in `script.js`:
-
-```javascript
-const CONFIG = {
-    latexFileUrl: 'https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/your-cv.tex',
-    // ... other config
-};
-```
-
-**Option B: Overleaf Project URL (Already Configured!)**
-
-✅ Your Overleaf project is already configured in `script.js`:
-
-```javascript
-const CONFIG = {
-    overleafProjectUrl: 'https://www.overleaf.com/project/64e59dded3b340f0eb5e921b',
-    // ... other config
-};
-```
-
-### 3. Customize Your Website
-
-1. **Repository URLs**: Already updated with your GitHub username
-2. **Custom Domain** (Optional): Add your custom domain in `.github/workflows/pages.yml`
-3. **Styling**: Modify `styles.css` to match your preferences
-4. **Content**: The website will automatically fetch and display your LaTeX CV
+- **Modern Design**: Clean, professional design with smooth animations
+- **Fully Responsive**: Works beautifully on desktop, tablet, and mobile devices
+- **Smooth Scrolling**: Elegant navigation with active section highlighting
+- **Interactive Elements**: Hover effects, animations, and transitions
+- **Performance Optimized**: Fast loading and smooth interactions
+- **SEO Friendly**: Proper meta tags and semantic HTML
 
 ## 📁 Project Structure
 
 ```
-cv-website/
+cv/
 ├── index.html          # Main HTML file
-├── styles.css          # CSS styling
-├── script.js           # JavaScript functionality
+├── styles.css          # CSS styling with modern design
+├── script.js           # JavaScript for interactions
 ├── package.json        # Node.js dependencies
-├── .gitignore          # Git ignore rules
-├── .github/
-│   └── workflows/
-│       └── deploy.yml  # GitHub Actions deployment
-└── README.md           # This file
+├── CNAME              # Custom domain configuration
+└── README.md          # This file
 ```
 
-## 🔧 Configuration
+## 🎨 Sections
 
-The main configuration is in `script.js`. Update these values:
-
-```javascript
-const CONFIG = {
-    // Your Overleaf project URL (Already configured!)
-    overleafProjectUrl: 'https://www.overleaf.com/project/64e59dded3b340f0eb5e921b',
-    
-    // OR direct LaTeX file URL (recommended for better performance)
-    latexFileUrl: '', // Set this after exporting from Overleaf
-    
-    // Your GitHub Pages URL (Already configured!)
-    githubPagesUrl: 'https://sepehr-mousaviyan.github.io/cv-website',
-    
-    // Update interval (24 hours)
-    updateInterval: 24 * 60 * 60 * 1000
-};
-```
-
-## 🎨 Features
-
-- **Responsive Design**: Works on desktop, tablet, and mobile
-- **Professional Styling**: Clean, modern design
-- **LaTeX Support**: Renders LaTeX mathematical expressions
-- **Auto-updates**: Periodically fetches latest CV content
-- **Print-friendly**: Optimized for printing
-- **Fast Loading**: Optimized for performance
-
-## 🚀 Deployment
-
-The website automatically deploys to GitHub Pages when you push to the main branch. The deployment workflow:
-
-1. Validates HTML
-2. Deploys to GitHub Pages
-3. Updates automatically when you push changes
-
-## 📝 LaTeX Formatting
-
-The website supports common LaTeX commands:
-
-- `\section{}` → `<h2>`
-- `\subsection{}` → `<h3>`
-- `\textbf{}` → `<strong>`
-- `\textit{}` → `<em>`
-- `\item` → `<li>`
-- Math expressions with `$...$` or `$$...$$`
-
-## 🔄 Updating Your CV
-
-1. **Via Overleaf**: Update your CV in Overleaf, then re-export and upload to GitHub
-2. **Via GitHub**: Edit the `.tex` file directly in GitHub
-3. **Automatic**: The website checks for updates every 24 hours
+1. **Hero Section**: Eye-catching introduction with gradient background
+2. **About**: Personal introduction and research interests
+3. **Education**: Timeline of academic achievements
+4. **Research**: Current research work at IPM
+5. **Experience**: Professional experience and teaching
+6. **Projects**: Portfolio of projects with GitHub links
+7. **Contact**: Social links and contact information
 
 ## 🛠️ Local Development
 
@@ -122,28 +39,81 @@ The website supports common LaTeX commands:
 # Install dependencies
 npm install
 
-# Start local server
+# Start local development server
 npm run dev
 
-# Validate HTML
-npm run validate
+# Or use the start script
+npm start
 ```
 
-## 📞 Support
+The website will be available at `http://localhost:3000` (or `http://localhost:8080` for start script).
 
-If you encounter issues:
+## 🚀 Deployment
 
-1. Check the browser console for errors
-2. Verify your LaTeX file URL is accessible
-3. Ensure GitHub Pages is enabled in your repository settings
-4. Check that all files are properly uploaded to GitHub
+### GitHub Pages
 
-## 📄 License
+1. Push your code to GitHub
+2. Go to repository Settings → Pages
+3. Select source branch (usually `main` or `master`)
+4. Your site will be live at `https://YOUR_USERNAME.github.io/cv`
+
+### Custom Domain
+
+The repository includes a `CNAME` file for custom domain setup:
+- Domain: `sepehrmousaviyan.com`
+- Update the `CNAME` file if you need to change the domain
+
+## 🎨 Customization
+
+### Colors
+
+Edit CSS variables in `styles.css`:
+
+```css
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    /* ... more variables */
+}
+```
+
+### Content
+
+Edit `index.html` to update:
+- Personal information
+- Education details
+- Experience entries
+- Projects
+- Contact information
+
+### Styling
+
+All styles are in `styles.css`. The design uses:
+- CSS Grid and Flexbox for layouts
+- CSS Variables for theming
+- Smooth transitions and animations
+- Responsive breakpoints
+
+## 📱 Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
+
+## 🔧 Technologies Used
+
+- **HTML5**: Semantic markup
+- **CSS3**: Modern styling with Grid, Flexbox, and animations
+- **JavaScript (ES6+)**: Interactive features and smooth scrolling
+- **Font Awesome**: Icons
+- **Google Fonts**: Inter font family
+
+## 📝 License
 
 MIT License - feel free to use and modify as needed.
 
 ---
 
-**Need the Overleaf project URL?** 
-
-Please provide your Overleaf project URL (e.g., `https://www.overleaf.com/read/your-project-id`) and I'll help you configure the integration!
+Built with ❤️ for showcasing research and professional work.

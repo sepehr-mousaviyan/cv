@@ -3,43 +3,358 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Professional Resume</title>
+    <meta name="description" content="Sepehr Mousaviyan - PhD Researcher in Cognitive Neuroscience at UC Irvine">
+    <title>Sepehr Mousaviyan | Cognitive Neuroscience Researcher</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            }
-        };
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1>Curriculum Vitae</h1>
-            <div class="loading" id="loading">
-                <div class="spinner"></div>
-                <p>Loading CV content...</p>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">SM</a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#research" class="nav-link">Research</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
-        </header>
-        
-        <main class="main-content">
-            <div class="cv-container" id="cv-container">
-                <!-- CV content will be loaded here -->
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="greeting">Hi, I'm</span>
+                    <span class="name">Sepehr Mousaviyan</span>
+                </h1>
+                <p class="hero-subtitle">PhD Researcher in Cognitive Neuroscience</p>
+                <p class="hero-description">Exploring Visual Cognition, Computer Vision, and Machine Learning at UC Irvine</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
+                </div>
+                <div class="hero-social">
+                    <a href="mailto:mousaviyan.sepehr@gmail.com" class="social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://github.com/sepehr-mousaviyan" target="_blank" class="social-link" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/sepehr-mousaviyan" target="_blank" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
             </div>
-        </main>
-        
-        <footer class="footer">
-            <p>Last updated: <span id="last-updated"></span></p>
-            <p>Powered by GitHub Pages</p>
-        </footer>
-    </div>
-    
+            <div class="hero-image">
+                <div class="hero-illustration">
+                    <div class="floating-shape shape-1"></div>
+                    <div class="floating-shape shape-2"></div>
+                    <div class="floating-shape shape-3"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#about" class="scroll-down">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="lead">I'm a PhD Researcher in Cognitive Neuroscience at the University of California, Irvine, working under Dr. Pizlo's supervision.</p>
+                    <p>My research interests span across <strong>Visual Cognition</strong>, <strong>Computer Vision</strong>, <strong>Image Processing</strong>, <strong>Machine Learning</strong>, and <strong>Game Theory</strong>. I'm passionate about understanding how the human brain processes visual information and applying computational methods to solve complex problems.</p>
+                    <p>With a strong foundation in Computer Science from Shahid Beheshti University and experience in both research and industry, I bring a unique perspective to interdisciplinary work at the intersection of neuroscience and technology.</p>
+                </div>
+                <div class="interests">
+                    <h3>Research Interests</h3>
+                    <div class="interest-tags">
+                        <span class="tag">Visual Cognition</span>
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">Image Processing</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Game Theory</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>PhD in Cognitive Neuroscience</h3>
+                            <span class="timeline-date">Jan 2025 - Present</span>
+                        </div>
+                        <h4><a href="https://uci.edu" target="_blank">University of California, Irvine</a></h4>
+                        <p>Working under Dr. Pizlo's supervision on cognitive neuroscience research.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>Bachelor of Science in Computer Science</h3>
+                            <span class="timeline-date">Sep 2020 - Jun 2024</span>
+                        </div>
+                        <h4><a href="https://en.sbu.ac.ir/" target="_blank">Shahid Beheshti University</a></h4>
+                        <ul>
+                            <li>University Scientific Association Board Member (2 years) 2020 – Present</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h3>High School Diploma</h3>
+                            <span class="timeline-date">2015 - 2020</span>
+                        </div>
+                        <h4>Allame Helli (National Organization for Development of Exceptional Talents)</h4>
+                        <ul>
+                            <li>GPA: 3.95</li>
+                            <li>Physics Olympiad Participant (2018 - 2019)</li>
+                            <li>Among the top 1% in the National universities entrance (Summer 2020)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Courses -->
+            <div class="courses-section">
+                <h3 class="subsection-title">Selected Courses</h3>
+                <div class="courses-grid">
+                    <div class="course-category">
+                        <h4>University Courses</h4>
+                        <ul class="course-list">
+                            <li>Image Processing <span class="grade">20</span></li>
+                            <li>Fundamentals of Programming <span class="grade">20</span></li>
+                            <li>Advanced Programming <span class="grade">20</span></li>
+                            <li>Combinations <span class="grade">19.5</span></li>
+                            <li>Machine Learning <span class="grade">18.75</span></li>
+                            <li>Basics of Computation Theory <span class="grade">18.39</span></li>
+                            <li>Data Structure <span class="grade">18.29</span></li>
+                            <li>Database <span class="grade">18.19</span></li>
+                            <li>Computational Neural Networks <span class="grade">17</span></li>
+                        </ul>
+                    </div>
+                    <div class="course-category">
+                        <h4>Certificates</h4>
+                        <ul class="course-list">
+                            <li>Blockchain and Programming Smart Contracts Using Solidity<br>
+                                <small>Sharif ICT, Sharif University of Technology</small>
+                            </li>
+                            <li>Deep Learning Specialization by DeepLearning.AI</li>
+                            <li>Machine Learning Specialization by DeepLearning.AI</li>
+                            <li>Game Theory by Stanford (In progress)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="section">
+        <div class="container">
+            <h2 class="section-title">Research</h2>
+            <div class="research-item">
+                <div class="research-header">
+                    <h3>Computer Vision Research Assistant</h3>
+                    <span class="research-org">Institute for Research in Fundamental Sciences (IPM)</span>
+                </div>
+                <div class="research-details">
+                    <span class="research-period">April 2020 - Present</span>
+                    <p class="research-description">
+                        Using Sequential Deep Neural Networks to combine Gaze Estimation and Facial Expression for predicting Human Psychophysics.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <div class="card-header">
+                        <h3>Teaching Assistant</h3>
+                        <span class="card-badge">Academic</span>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>Fundamentals of Programming (Computer Engineering Faculty × 1 and Computer Science Faculty × 1)</li>
+                            <li>Advanced Programming (Computer Engineering Faculty)</li>
+                            <li>Database</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="card-header">
+                        <h3>Backend Developer</h3>
+                        <span class="card-badge">Industry</span>
+                    </div>
+                    <div class="card-content">
+                        <h4><a href="https://www.linkedin.com/company/webhouse-ir/" target="_blank">WebHouse</a></h4>
+                        <span class="card-date">February 2020 - September 2020</span>
+                        <ul>
+                            <li>Worked with Kentico CMS and developed it using .NET framework</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="card-header">
+                        <h3>Freelance Backend Developer</h3>
+                        <span class="card-badge">Freelance</span>
+                    </div>
+                    <div class="card-content">
+                        <span class="card-date">2020</span>
+                        <ul>
+                            <li>Developed web applications using Django framework</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-card">
+                    <div class="card-header">
+                        <h3>Project Intern</h3>
+                        <span class="card-badge">Research</span>
+                    </div>
+                    <div class="card-content">
+                        <h4>HPC (IPM)</h4>
+                        <span class="card-date">Summer 2020</span>
+                        <ul>
+                            <li>Customized the open-source BOINC application using Docker to facilitate job submission without the need for visualization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3>Football Transfer Market Data Analysis</h3>
+                    <p>Analyzing Football Transfer Market and players value prediction based on their appearance</p>
+                    <a href="https://github.com/sepehr-mousaviyan/Football-Transfer-Market-Data-Analysis" target="_blank" class="project-link">
+                        View on GitHub <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Movie Recommender</h3>
+                    <p>Developed a movie recommender using different machine learning algorithms and deployed it using HuggingFace</p>
+                    <a href="https://github.com/sepehr-mousaviyan/Movie_Recommender" target="_blank" class="project-link">
+                        View on GitHub <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Computational Neuroscience Course Projects</h3>
+                    <p>Completed three projects in the field of Computational Neuroscience</p>
+                    <a href="https://github.com/sepehr-mousaviyan/ComputationalNeuroscienceProjects/tree/main/Projects/SepehrMousaviyan-99222099" target="_blank" class="project-link">
+                        View on GitHub <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Messenger using OOP</h3>
+                    <p>OOP-based messenger with socket programming</p>
+                    <a href="https://github.com/sepehr-mousaviyan/Jeez-Massanger" target="_blank" class="project-link">
+                        View on GitHub <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>BOINC Customization</h3>
+                    <p>Customized the open-source BOINC application using Docker to facilitate job submission without the need for visualization</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <p class="contact-intro">I'm always open to discussing research opportunities, collaborations, or just having a conversation about cognitive neuroscience and computer vision.</p>
+                <div class="contact-methods">
+                    <a href="mailto:mousaviyan.sepehr@gmail.com" class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>mousaviyan.sepehr@gmail.com</p>
+                    </a>
+                    <a href="https://github.com/sepehr-mousaviyan" target="_blank" class="contact-card">
+                        <i class="fab fa-github"></i>
+                        <h3>GitHub</h3>
+                        <p>sepehr-mousaviyan</p>
+                    </a>
+                    <a href="https://linkedin.com/in/sepehr-mousaviyan" target="_blank" class="contact-card">
+                        <i class="fab fa-linkedin"></i>
+                        <h3>LinkedIn</h3>
+                        <p>sepehr-mousaviyan</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Sepehr Mousaviyan. All rights reserved.</p>
+            <p class="footer-note">Built with passion for research and innovation</p>
+        </div>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
-
