@@ -1,0 +1,180 @@
+% Seyed Sepehr Mousaviyan — CV
+% Build: latexmk -pdf Sepehr_Mousaviyan_CV.tex
+% Lines marked TODO need a fact check before sending this anywhere.
+\documentclass[letterpaper,10pt]{article}
+\usepackage[left=0.7in,right=0.7in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{fontawesome.sty}{\usepackage{fontawesome}}{%
+  \newcommand{\faEnvelope}{}\newcommand{\faGlobe}{}\newcommand{\faGithub}{GitHub:}\newcommand{\faLinkedin}{LinkedIn:}}
+
+\definecolor{ink}{HTML}{1C2430}
+\definecolor{accent}{HTML}{2F5FD0}
+\color{ink}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\vspace{-0.6em}\color{ink!25}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{0.9em}{0.4em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+\setlist[itemize]{leftmargin=1.2em,topsep=0.1em,itemsep=0.1em,parsep=0pt}
+
+\newcommand{\entry}[2]{\textbf{#1}\hfill{\small #2}\par}
+\newcommand{\sub}[1]{\textit{#1}\par}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{center}
+  {\LARGE\bfseries Seyed Sepehr Mousaviyan}\\[0.3em]
+  \small
+  \faEnvelope~\href{mailto:mousaviy@uci.edu}{mousaviy@uci.edu}\quad
+  \faGlobe~\href{https://sepehr-mousaviyan.github.io/cv/}{sepehr-mousaviyan.github.io/cv}\quad
+  \faGithub~\href{https://github.com/sepehr-mousaviyan}{sepehr-mousaviyan}\quad
+  \faLinkedin~\href{https://linkedin.com/in/sepehr-mousaviyan}{sepehr-mousaviyan}
+\end{center}
+
+\section*{Research Interests}
+Auditory scene analysis and perceptual grouping $\cdot$ multisensory perception $\cdot$
+computational vision and shape representation $\cdot$ psychophysics $\cdot$
+perceptual benchmarks for multimodal AI $\cdot$ audio and signal-processing ML
+
+\section*{Education}
+\entry{\href{https://www.uci.edu/}{University of California, Irvine}}{Dec 2024 -- Present}% TODO: confirm start (old CV said Sep 2024 / Jan 2025)
+\sub{Ph.D. in Cognitive Sciences, School of Social Sciences (expected June 2029)}
+\begin{itemize}
+  \item Advisor: Dr.\ Fan-Gang Zeng; secondary advisor: Dr.\ Bruce Berg
+  \item Previously advised by Dr.\ Zygmunt Pizlo (\href{https://www.viperlab.net/}{ViPER Lab}), 2025--2026
+  \item Selected coursework: Statistical Learning (COGS 205C), Auditory Neuroscience (NEURBIO 260),
+        Computer Vision (CS 217A)
+\end{itemize}
+
+\entry{\href{https://en.sbu.ac.ir/}{Shahid Beheshti University (National University of Iran)}, Tehran}{Sep 2020 -- Jun 2024}
+\sub{B.Sc.\ in Computer Science}
+
+\section*{Research Experience}
+\entry{Zeng Lab, University of California, Irvine}{2026 -- Present}
+\sub{Graduate Researcher, Advisor: Dr.\ Fan-Gang Zeng}
+\begin{itemize}
+  \item \textbf{Bottom-up grouping in multi-talker speech.} Built a computational pipeline that measures
+        grouping cues (harmonicity, onset synchrony, envelope coherence, spectral proximity) as
+        ecological predictors of source identity in speech mixtures; validated on LibriSpeech and FSDD.
+        Current work asks which envelope and fine-structure features hold one talker together, whether
+        interaural cues help over one-ear listening, and how this changes with signal-level vs.\
+        auditory-nerve front ends, hearing loss, and cochlear implants.
+  \item \textbf{Distortion products and aided speech-in-noise.} Replicating Rallapalli et al.\ (2026,
+        \textit{Ear and Hearing}) on public data, then testing whether adding distortion products improves
+        hearing-aid users' speech-in-noise performance.
+  \item \textbf{Cognition and speech-in-noise.} Relating NIH Toolbox cognitive scores to speech reception
+        thresholds in steady noise vs.\ babble, using a lab behavioral dataset.
+  \item Mentoring undergraduate researchers on the grouping project.
+\end{itemize}
+
+\entry{Shams Lab, University of California, Los Angeles (collaboration)}{2026 -- Present}
+\sub{Collaborator, with Dr.\ Ladan Shams and Haocheng Zhu}
+\begin{itemize}
+  \item Building a perceptual benchmark for multimodal (audio + video) AI: run human psychophysics
+        paradigms (e.g., sound-induced flash illusion) on open-weight omni models and fit Bayesian causal
+        inference models to their behavior, to test whether they integrate sight and sound like humans.
+\end{itemize}
+
+\entry{ViPER Lab, University of California, Irvine}{Jan 2025 -- 2026}
+\sub{Graduate Researcher, Advisor: Dr.\ Zygmunt Pizlo}
+\begin{itemize}
+  \item Computational models of 3D shape perception: medial-axis (skeleton) shape representation,
+        contour perceptual grouping, and psychophysical testing.
+\end{itemize}
+
+\entry{IPM (Institute for Research in Fundamental Sciences) \& SBU}{Jul 2023 -- May 2024}
+\sub{Visual Cognition Research Assistant, Advisor: Prof.\ Rezvani}
+\begin{itemize}
+  \item Combined gaze estimation and facial-expression analysis (OpenCV) to predict psychophysical
+        responses in online cognitive assessments.
+\end{itemize}
+
+\section*{Presentations}
+\entry{Online Smart Cognitive Assessment Platform}{Dec 2023}
+\begin{itemize}
+  \item 12th Basic and Clinical Neuroscience Congress (BCNC), Tehran, Iran (\href{https://lnkd.in/d6aYv6Wt}{link})
+\end{itemize}
+% TODO: add Zeng lab journal club talk on auditory grouping (date?) and ARO 2027 abstract if submitted/accepted
+
+\section*{Teaching}
+\entry{University of California, Irvine --- Teaching Assistant}{2026 -- Present}
+\begin{itemize}
+  \item ANTHRO 2A: Introduction to Sociocultural Anthropology (discussion sections), Fall 2026
+  % TODO: ANTHRO 125A / ECON 152A Economic Anthropology (Prof. James Egan) — add if you actually TA'd it
+\end{itemize}
+\entry{Shahid Beheshti University --- Teaching Assistant}{2022 -- 2024}
+\begin{itemize}
+  \item Fundamentals of Programming (2 semesters), Advanced Programming, Database Systems
+\end{itemize}
+
+\section*{Industry Experience}
+\entry{Machine Learning Engineer, \href{https://www.linkedin.com/company/ariandata}{ArianData}, Tehran}{Sep 2024 -- Dec 2024}
+\begin{itemize}
+  \item Built an automated visual quality-control system for MDF assembly lines with image processing
+        and anomaly detection (OpenCV, PyTorch), integrated for real-time monitoring.
+\end{itemize}
+\entry{Project Intern, High-Performance Computing, IPM, Tehran}{Summer 2023}
+\begin{itemize}
+  \item Customized BOINC with Docker to allow in-app job submission.
+\end{itemize}
+\entry{Backend Developer Intern, \href{https://www.linkedin.com/company/webhouse-ir/}{WebHouse}, Tehran}{Mar 2022 -- Jun 2022}
+\begin{itemize}
+  \item Developed Kentico CMS applications on .NET.
+\end{itemize}
+
+\section*{Selected Projects}
+\entry{3D sound mover (side project)}{2026}
+\begin{itemize}
+  \item Program that moves a continuous speech source around the listener in azimuth, elevation and
+        distance, with a spherical UI and a calibration step. % TODO: add repo link when public
+\end{itemize}
+\entry{Tribit H4H --- Claude Impact Lab hackathon, UCI $\times$ SoCal Affordable Housing}{Nov 2026}
+\begin{itemize}
+  \item Team project; worked mainly on the ``Clear it'' lane.
+        \href{https://github.com/ritwikntrehan/Tribit-H4H-claude}{GitHub}
+\end{itemize}
+\entry{3D Object Reconstruction with Photometric Stereo (CS 217A)}{Spring 2025}
+\begin{itemize}
+  \item Multi-view reconstruction on DiLiGenT-MV: SIFT matching, RANSAC alignment, depth maps.
+        \href{https://github.com/sepehr-mousaviyan/3D-Object-Reconstruction-with-Photometric-Stereo}{GitHub}
+\end{itemize}
+\entry{Movie Recommender System}{2023}
+\begin{itemize}
+  \item ML recommender deployed on Hugging Face. \href{https://github.com/sepehr-mousaviyan/Movie_Recommender}{GitHub}
+\end{itemize}
+\entry{Computational Neuroscience Projects}{2022}
+\begin{itemize}
+  \item Three projects modeling neural processes in Python and MATLAB.
+        \href{https://github.com/sepehr-mousaviyan/ComputationalNeuroscienceProjects}{GitHub}
+\end{itemize}
+
+\section*{Service \& Leadership}
+\entry{Cultural Head, Society of Iranian Graduate Students (SIGS), UCI}{Sep 2025 -- Aug 2026}
+\begin{itemize}
+  \item Planned cultural events for the graduate community (\textasciitilde50 attendees each).
+\end{itemize}
+\entry{Student Coordinator, UCI Zot Exchange}{Summer 2026}
+\begin{itemize}
+  \item Wrote the operations manual for the new outdoor donation drop box.
+\end{itemize}
+
+\section*{Skills}
+\begin{itemize}
+  \item \textbf{Languages:} Python (NumPy, SciPy, pandas, PyTorch, scikit-learn, OpenCV), MATLAB, C/C++, Java, C\#
+  \item \textbf{Methods:} psychophysics, auditory modeling, signal processing, Bayesian modeling,
+        computer vision, deep learning, running open-weight models on local GPUs
+  \item \textbf{Languages spoken:} Persian (native), English (IELTS 7.0) % TODO: confirm
+\end{itemize}
+
+\section*{Certifications}
+Game Theory (Stanford, Coursera, 2024) $\cdot$ Machine Learning and Deep Learning Specializations
+(DeepLearning.AI, 2024) $\cdot$ Blockchain and Smart Contracts (Sharif ICT, 2023)
+
+\end{document}

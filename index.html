@@ -1,360 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sepehr Mousaviyan - PhD Researcher in Cognitive Neuroscience at UC Irvine">
-    <title>Sepehr Mousaviyan | Cognitive Neuroscience Researcher</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sepehr Mousaviyan — perception research, UC Irvine</title>
+<meta name="description" content="Sepehr Mousaviyan is a PhD student in Cognitive Sciences at UC Irvine studying how listeners pull one voice out of a mixture, how we combine sight and sound, and how to test AI models the way we test people.">
+<meta property="og:title" content="Sepehr Mousaviyan">
+<meta property="og:description" content="Perception research at UC Irvine: auditory grouping, multisensory perception, perceptual benchmarks for AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">SM</a>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#research" class="nav-link">Research</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="nav-toggle" id="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#">Sepehr Mousaviyan</a>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="resume/Sepehr_Mousaviyan_CV.pdf">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <h1>Sepehr Mousaviyan</h1>
+    <p class="intro">I study how people hear one voice in a crowd, how we combine what we see with what we hear, and how to test AI models with the same experiments we run on people. PhD student in Cognitive Sciences at UC&nbsp;Irvine, working with Fan-Gang Zeng.</p>
+
+    <figure class="mixture">
+      <canvas id="mixture" aria-describedby="mixture-cap"></canvas>
+      <figcaption id="mixture-cap">
+        Two talkers, one mixture: the harmonics of two voices, drawn as a spectrogram. Move across it (or tap) to pull one voice out by its harmonicity, one of the cues my work measures.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="research" class="block">
+    <h2>Research</h2>
+    <div class="rows">
+      <article class="row">
+        <p class="when">Zeng Lab, UCI</p>
+        <div>
+          <h3>What holds a voice together</h3>
+          <p>When two people talk at once, the ear receives a single tangled signal. I built a pipeline that measures bottom-up grouping cues (harmonicity, onset synchrony, envelope coherence, spectral proximity) and asks how well each one predicts which talker a piece of sound belongs to. Now I’m testing whether two ears beat one, and how the answer changes through a model of the auditory nerve, with hearing loss, and with cochlear implants.</p>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    <span class="greeting">Hi, I'm</span>
-                    <span class="name">Sepehr Mousaviyan</span>
-                </h1>
-                <p class="hero-subtitle">PhD Researcher in Cognitive Neuroscience</p>
-                <p class="hero-description">Exploring Visual Cognition, Computer Vision, and Machine Learning at UC Irvine</p>
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
-                    <a href="#projects" class="btn btn-secondary">View Projects</a>
-                </div>
-                <div class="hero-social">
-                    <a href="mailto:mousaviyan.sepehr@gmail.com" class="social-link" aria-label="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                    <a href="https://github.com/sepehr-mousaviyan" target="_blank" class="social-link" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/sepehr-mousaviyan" target="_blank" class="social-link" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="hero-illustration">
-                    <div class="floating-shape shape-1"></div>
-                    <div class="floating-shape shape-2"></div>
-                    <div class="floating-shape shape-3"></div>
-                </div>
-            </div>
+      </article>
+      <article class="row">
+        <p class="when">Zeng Lab, UCI</p>
+        <div>
+          <h3>Distortion products and hearing aids</h3>
+          <p>Replicating Rallapalli et al. (2026, <i>Ear and Hearing</i>) on public data, then asking a simple question: would adding distortion products back into the signal help hearing-aid users understand speech in noise?</p>
         </div>
-        <div class="scroll-indicator">
-            <a href="#about" class="scroll-down">
-                <i class="fas fa-chevron-down"></i>
-            </a>
+      </article>
+      <article class="row">
+        <p class="when">with the Shams Lab, UCLA</p>
+        <div>
+          <h3>Do multimodal AI models integrate like we do?</h3>
+          <p>Classic illusions such as the sound-induced flash show how people weigh sight against sound. We run those experiments on open-weight audio-video models and fit Bayesian causal inference to their answers, so we can compare how they combine the senses, not just how often they’re right.</p>
         </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="lead">I'm a PhD Researcher in Cognitive Neuroscience at the University of California, Irvine, working under Dr. Pizlo's supervision.</p>
-                    <p>My research interests span across <strong>Visual Cognition</strong>, <strong>Computer Vision</strong>, <strong>Image Processing</strong>, <strong>Machine Learning</strong>, and <strong>Game Theory</strong>. I'm passionate about understanding how the human brain processes visual information and applying computational methods to solve complex problems.</p>
-                    <p>With a strong foundation in Computer Science from Shahid Beheshti University and experience in both research and industry, I bring a unique perspective to interdisciplinary work at the intersection of neuroscience and technology.</p>
-                </div>
-                <div class="interests">
-                    <h3>Research Interests</h3>
-                    <div class="interest-tags">
-                        <span class="tag">Visual Cognition</span>
-                        <span class="tag">Computer Vision</span>
-                        <span class="tag">Image Processing</span>
-                        <span class="tag">Machine Learning</span>
-                        <span class="tag">Game Theory</span>
-                    </div>
-                </div>
-            </div>
+      </article>
+      <article class="row">
+        <p class="when">ViPER Lab, UCI</p>
+        <div>
+          <h3>Shape from skeletons</h3>
+          <p>My earlier work with Zygmunt Pizlo: medial-axis (skeleton) shape representation, contour grouping, and psychophysics of 3D shape perception.</p>
         </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <!-- Education Section -->
-    <section id="education" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>PhD in Cognitive Neuroscience</h3>
-                            <span class="timeline-date">Jan 2025 - Present</span>
-                        </div>
-                        <h4><a href="https://uci.edu" target="_blank">University of California, Irvine</a></h4>
-                        <p>Working under Dr. Pizlo's supervision on cognitive neuroscience research.</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Bachelor of Science in Computer Science</h3>
-                            <span class="timeline-date">Sep 2020 - Jun 2024</span>
-                        </div>
-                        <h4><a href="https://en.sbu.ac.ir/" target="_blank">Shahid Beheshti University</a></h4>
-                        <ul>
-                            <li>University Scientific Association Board Member (2 years) 2020 – Present</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>High School Diploma</h3>
-                            <span class="timeline-date">2015 - 2020</span>
-                        </div>
-                        <h4>Allame Helli (National Organization for Development of Exceptional Talents)</h4>
-                        <ul>
-                            <li>GPA: 3.95</li>
-                            <li>Physics Olympiad Participant (2018 - 2019)</li>
-                            <li>Among the top 1% in the National universities entrance (Summer 2020)</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Selected Courses -->
-            <div class="courses-section">
-                <h3 class="subsection-title">Selected Courses</h3>
-                <div class="courses-grid">
-                    <div class="course-category">
-                        <h4>University Courses</h4>
-                        <ul class="course-list">
-                            <li>Image Processing <span class="grade">20</span></li>
-                            <li>Fundamentals of Programming <span class="grade">20</span></li>
-                            <li>Advanced Programming <span class="grade">20</span></li>
-                            <li>Combinations <span class="grade">19.5</span></li>
-                            <li>Machine Learning <span class="grade">18.75</span></li>
-                            <li>Basics of Computation Theory <span class="grade">18.39</span></li>
-                            <li>Data Structure <span class="grade">18.29</span></li>
-                            <li>Database <span class="grade">18.19</span></li>
-                            <li>Computational Neural Networks <span class="grade">17</span></li>
-                        </ul>
-                    </div>
-                    <div class="course-category">
-                        <h4>Certificates</h4>
-                        <ul class="course-list">
-                            <li>Blockchain and Programming Smart Contracts Using Solidity<br>
-                                <small>Sharif ICT, Sharif University of Technology</small>
-                            </li>
-                            <li>Deep Learning Specialization by DeepLearning.AI</li>
-                            <li>Machine Learning Specialization by DeepLearning.AI</li>
-                            <li>Game Theory by Stanford (In progress)</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+  <section id="experience" class="block">
+    <h2>Experience</h2>
+    <ol class="rows timeline">
+      <li class="row">
+        <p class="when">2024 – now</p>
+        <div>
+          <h3>PhD, Cognitive Sciences, UC Irvine</h3>
+          <p>Advisor Fan-Gang Zeng, secondary advisor Bruce Berg. Expected June 2029. Mentoring undergraduate researchers on the grouping project.</p>
         </div>
-    </section>
-
-    <!-- Research Section -->
-    <section id="research" class="section">
-        <div class="container">
-            <h2 class="section-title">Research</h2>
-            <div class="research-item">
-                <div class="research-header">
-                    <h3>Computer Vision Research Assistant</h3>
-                    <span class="research-org">Institute for Research in Fundamental Sciences (IPM)</span>
-                </div>
-                <div class="research-details">
-                    <span class="research-period">April 2020 - Present</span>
-                    <p class="research-description">
-                        Using Sequential Deep Neural Networks to combine Gaze Estimation and Facial Expression for predicting Human Psychophysics.
-                    </p>
-                </div>
-            </div>
+      </li>
+      <li class="row">
+        <p class="when">Fall 2026</p>
+        <div>
+          <h3>Teaching assistant, UC Irvine</h3>
+          <p>Discussion sections for ANTHRO 2A, Introduction to Sociocultural Anthropology.</p>
         </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-            <div class="experience-grid">
-                <div class="experience-card">
-                    <div class="card-header">
-                        <h3>Teaching Assistant</h3>
-                        <span class="card-badge">Academic</span>
-                    </div>
-                    <div class="card-content">
-                        <ul>
-                            <li>Fundamentals of Programming (Computer Engineering Faculty × 1 and Computer Science Faculty × 1)</li>
-                            <li>Advanced Programming (Computer Engineering Faculty)</li>
-                            <li>Database</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="experience-card">
-                    <div class="card-header">
-                        <h3>Backend Developer</h3>
-                        <span class="card-badge">Industry</span>
-                    </div>
-                    <div class="card-content">
-                        <h4><a href="https://www.linkedin.com/company/webhouse-ir/" target="_blank">WebHouse</a></h4>
-                        <span class="card-date">February 2020 - September 2020</span>
-                        <ul>
-                            <li>Worked with Kentico CMS and developed it using .NET framework</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="experience-card">
-                    <div class="card-header">
-                        <h3>Freelance Backend Developer</h3>
-                        <span class="card-badge">Freelance</span>
-                    </div>
-                    <div class="card-content">
-                        <span class="card-date">2020</span>
-                        <ul>
-                            <li>Developed web applications using Django framework</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="experience-card">
-                    <div class="card-header">
-                        <h3>Project Intern</h3>
-                        <span class="card-badge">Research</span>
-                    </div>
-                    <div class="card-content">
-                        <h4>HPC (IPM)</h4>
-                        <span class="card-date">Summer 2020</span>
-                        <ul>
-                            <li>Customized the open-source BOINC application using Docker to facilitate job submission without the need for visualization</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+      </li>
+      <li class="row">
+        <p class="when">2025 – 2026</p>
+        <div>
+          <h3>Cultural Head, Society of Iranian Graduate Students</h3>
+          <p>Planned cultural events for UCI’s Iranian graduate community, around 50 people each. Also a student coordinator at UCI Zot Exchange in summer 2026.</p>
         </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-futbol"></i>
-                    </div>
-                    <h3>Football Transfer Market Data Analysis</h3>
-                    <p>Analyzing Football Transfer Market and players value prediction based on their appearance</p>
-                    <a href="https://github.com/sepehr-mousaviyan/Football-Transfer-Market-Data-Analysis" target="_blank" class="project-link">
-                        View on GitHub <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-film"></i>
-                    </div>
-                    <h3>Movie Recommender</h3>
-                    <p>Developed a movie recommender using different machine learning algorithms and deployed it using HuggingFace</p>
-                    <a href="https://github.com/sepehr-mousaviyan/Movie_Recommender" target="_blank" class="project-link">
-                        View on GitHub <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>Computational Neuroscience Course Projects</h3>
-                    <p>Completed three projects in the field of Computational Neuroscience</p>
-                    <a href="https://github.com/sepehr-mousaviyan/ComputationalNeuroscienceProjects/tree/main/Projects/SepehrMousaviyan-99222099" target="_blank" class="project-link">
-                        View on GitHub <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-comments"></i>
-                    </div>
-                    <h3>Messenger using OOP</h3>
-                    <p>OOP-based messenger with socket programming</p>
-                    <a href="https://github.com/sepehr-mousaviyan/Jeez-Massanger" target="_blank" class="project-link">
-                        View on GitHub <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon">
-                        <i class="fas fa-server"></i>
-                    </div>
-                    <h3>BOINC Customization</h3>
-                    <p>Customized the open-source BOINC application using Docker to facilitate job submission without the need for visualization</p>
-                </div>
-            </div>
+      </li>
+      <li class="row">
+        <p class="when">Sep – Dec 2024</p>
+        <div>
+          <h3>Machine learning engineer, ArianData</h3>
+          <p>Automated visual quality control for MDF assembly lines with image processing and anomaly detection (OpenCV, PyTorch).</p>
         </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <p class="contact-intro">I'm always open to discussing research opportunities, collaborations, or just having a conversation about cognitive neuroscience and computer vision.</p>
-                <div class="contact-methods">
-                    <a href="mailto:mousaviyan.sepehr@gmail.com" class="contact-card">
-                        <i class="fas fa-envelope"></i>
-                        <h3>Email</h3>
-                        <p>mousaviyan.sepehr@gmail.com</p>
-                    </a>
-                    <a href="https://github.com/sepehr-mousaviyan" target="_blank" class="contact-card">
-                        <i class="fab fa-github"></i>
-                        <h3>GitHub</h3>
-                        <p>sepehr-mousaviyan</p>
-                    </a>
-                    <a href="https://linkedin.com/in/sepehr-mousaviyan" target="_blank" class="contact-card">
-                        <i class="fab fa-linkedin"></i>
-                        <h3>LinkedIn</h3>
-                        <p>sepehr-mousaviyan</p>
-                    </a>
-                </div>
-            </div>
+      </li>
+      <li class="row">
+        <p class="when">2023 – 2024</p>
+        <div>
+          <h3>Visual cognition research assistant, IPM &amp; SBU</h3>
+          <p>Combined gaze estimation and facial-expression analysis to predict responses in online cognitive tests. Presented at the 12th Basic and Clinical Neuroscience Congress, Tehran.</p>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Sepehr Mousaviyan. All rights reserved.</p>
-            <p class="footer-note">Built with passion for research and innovation</p>
+      </li>
+      <li class="row">
+        <p class="when">2020 – 2024</p>
+        <div>
+          <h3>B.Sc. Computer Science, Shahid Beheshti University</h3>
+          <p>Teaching assistant for Fundamentals of Programming, Advanced Programming and Database Systems. Internships in high-performance computing (IPM) and backend development (WebHouse).</p>
         </div>
-    </footer>
+      </li>
+    </ol>
+  </section>
 
-    <script src="script.js"></script>
+  <section id="projects" class="block">
+    <h2>Projects</h2>
+    <ul class="projects">
+      <li>
+        <h3>3D sound mover</h3>
+        <p>Moves a speech source around the listener in azimuth, elevation and distance, with a spherical controller and a calibration step.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/ritwikntrehan/Tribit-H4H-claude">Tribit H4H</a></h3>
+        <p>Team build at the Claude Impact Lab hackathon (UCI × SoCal Affordable Housing), November 2026.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/sepehr-mousaviyan/3D-Object-Reconstruction-with-Photometric-Stereo">Photometric stereo reconstruction</a></h3>
+        <p>Multi-view 3D reconstruction on DiLiGenT-MV with SIFT, RANSAC and depth maps.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/sepehr-mousaviyan/ComputationalNeuroscienceProjects">Computational neuroscience</a></h3>
+        <p>Three models of neural processes in Python and MATLAB.</p>
+      </li>
+      <li>
+        <h3><a href="https://github.com/sepehr-mousaviyan/Movie_Recommender">Movie recommender</a></h3>
+        <p>Recommender system deployed on Hugging Face.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact" class="block">
+    <h2>Contact</h2>
+    <div class="contact">
+      <p>I’m glad to talk about auditory perception, multisensory AI, or audio and perception startups.</p>
+      <ul>
+        <li><a href="mailto:mousaviy@uci.edu">mousaviy@uci.edu</a></li>
+        <li><a href="https://github.com/sepehr-mousaviyan">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/sepehr-mousaviyan">LinkedIn</a></li>
+        <li><a href="resume/Sepehr_Mousaviyan_CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Updated November 2026.</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

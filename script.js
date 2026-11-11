@@ -1,229 +1,150 @@
-// ============================================
-// Navigation & Smooth Scrolling
-// ============================================
+// Two-talker "spectrogram" in the hero.
+// Each voice is a harmonic stack on a gliding F0, shaped by a syllable envelope and two moving formants.
+// Pointing at a harmonic selects the voice it belongs to (grouping by harmonicity).
+(function () {
+  const canvas = document.getElementById('mixture');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const C = {
+    ink: css.getPropertyValue('--ink').trim(),
+    a: css.getPropertyValue('--voice-a').trim(),
+    b: css.getPropertyValue('--voice-b').trim(),
+  };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Mobile menu toggle
-const navToggle = document.getElementById('nav-toggle');
-const navMenu = document.getElementById('nav-menu');
-const navLinks = document.querySelectorAll('.nav-link');
+  const FMAX = 2600;        // Hz at top of canvas
+  const WINDOW = 3.2;       // seconds visible
+  const voices = [
+    { name: 'a', f0: t => 118 + 18 * Math.sin(1.3 * t) + 9 * Math.sin(3.1 * t + 1), rate: 4.1, ph: 0.0,
+      f1: t => 520 + 180 * Math.sin(2.3 * t), f2: t => 1350 + 380 * Math.sin(1.7 * t + 2) },
+    { name: 'b', f0: t => 212 + 30 * Math.sin(0.9 * t + 2) + 12 * Math.sin(2.6 * t), rate: 4.7, ph: 1.7,
+      f1: t => 700 + 200 * Math.sin(1.9 * t + 1), f2: t => 1750 + 420 * Math.sin(1.3 * t) },
+  ];
 
-navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    navToggle.classList.toggle('active');
-});
+  function env(v, t) {
+    const syl = 0.15 + 0.85 * Math.pow(Math.abs(Math.sin(Math.PI * v.rate * t / 2 + v.ph)), 0.6);
+    const phrase = 0.7 + 0.3 * Math.sin(0.8 * t + v.ph * 2);
+    const pause = Math.sin(0.31 * t + v.ph * 3) > 0.93 ? 0.1 : 1;   // occasional short gaps
+    return syl * phrase * pause;
+  }
+  const g = (f, c, w) => Math.exp(-((f - c) * (f - c)) / (2 * w * w));
 
-// Close mobile menu when clicking on a link
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        navToggle.classList.remove('active');
+  let W = 0, H = 0, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  let offset = 0;
+  let selected = null;      // null = mixture, 0 = voice a, 1 = voice b
+  let mix = 0;              // 0..1 eased emphasis
+  const fy = f => H - (f / FMAX) * H;
+
+  function draw() {
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    const step = 2;
+    const bar = Math.max(1.2, H / 170);
+    voices.forEach((v, vi) => {
+      let color = C.ink, scale = 0.7;
+      if (selected !== null) {
+        if (vi === selected) { color = vi === 0 ? C.a : C.b; scale = 0.7 + 0.3 * mix; }
+        else { scale = 0.7 - 0.55 * mix; }
+      }
+      ctx.fillStyle = color;
+      for (let x = 0; x < W; x += step) {
+        const t = offset + (x / W) * WINDOW;
+        const f0 = v.f0(t), e = env(v, t);
+        if (e < 0.02) continue;
+        const F1 = v.f1(t), F2 = v.f2(t);
+        for (let k = 1; k * f0 < FMAX; k++) {
+          const f = k * f0;
+          const amp = e * (0.35 + 1.1 * g(f, F1, 180) + 0.9 * g(f, F2, 260)) * Math.pow(k, -0.2);
+          const a = Math.min(1, amp) * scale;
+          if (a < 0.04) continue;
+          ctx.globalAlpha = a;
+          ctx.fillRect(x, fy(f) - bar / 2, step + 0.6, bar);
+        }
+      }
     });
-});
+    ctx.globalAlpha = 1;
+  }
 
-// Navbar scroll effect
-const navbar = document.getElementById('navbar');
-let lastScroll = 0;
+  // Which voice has a harmonic nearest the pointer?
+  function voiceAt(px, py) {
+    const t = offset + (px / W) * WINDOW;
+    const f = ((H - py) / H) * FMAX;
+    let best = null, bestD = Infinity;
+    voices.forEach((v, vi) => {
+      if (env(v, t) < 0.05) return;
+      const f0 = v.f0(t);
+      const k = Math.max(1, Math.round(f / f0));
+      const d = Math.abs(k * f0 - f);
+      if (d < bestD) { bestD = d; best = vi; }
+    });
+    return bestD < 60 ? best : null;
+  }
 
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
+  let target = 0, lastSel = null;
+  function setSel(s) {
+    if (s === null) { target = 0; return; }
+    if (s !== selected) mix = 0;
+    selected = s; lastSel = s; target = 1;
+  }
+
+  canvas.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    const v = voiceAt(e.clientX - r.left, e.clientY - r.top);
+    if (v !== null) setSel(v);
+  });
+  canvas.addEventListener('pointerleave', () => setSel(null));
+  canvas.addEventListener('pointerdown', e => {
+    const r = canvas.getBoundingClientRect();
+    const v = voiceAt(e.clientX - r.left, e.clientY - r.top);
+    setSel(v === null ? (lastSel === 0 ? 1 : 0) : v);
+  });
+  // Keyboard: Enter/Space cycles mixture → voice A → voice B
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', 'Animated spectrogram of two overlapping voices. Press Enter to highlight one voice, again for the other, again for the mixture.');
+  canvas.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    if (target === 0) setSel(0); else if (selected === 0) setSel(1); else setSel(null);
+    if (reduced) { mix = target; if (!target) selected = null; draw(); }
+  });
+
+  let visible = true, last = performance.now();
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (visible) {
+      offset += dt * 0.35;                         // slow drift
+      mix += (target - mix) * Math.min(1, dt * 6);
+      if (target === 0 && mix < 0.01) selected = null;
+      draw();
     }
-    
-    lastScroll = currentScroll;
-});
+    requestAnimationFrame(frame);
+  }
 
-// Active navigation link highlighting
-const sections = document.querySelectorAll('.section, .hero');
-const navLinksArray = Array.from(navLinks);
-
-function highlightNavLink() {
-    let current = '';
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        
-        if (window.pageYOffset >= sectionTop - 200) {
-            current = section.getAttribute('id');
-        }
-    });
-    
-    navLinksArray.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-}
-
-window.addEventListener('scroll', highlightNavLink);
-highlightNavLink(); // Initial call
-
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        
-        if (target) {
-            const offsetTop = target.offsetTop - 80;
-            window.scrollTo({
-                top: offsetTop,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-// ============================================
-// Intersection Observer for Animations
-// ============================================
-
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('fade-in-up');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-// Observe all sections and cards
-const animateElements = document.querySelectorAll(
-    '.timeline-item, .experience-card, .project-card, .research-item, .contact-card, .course-category'
-);
-
-animateElements.forEach(el => {
-    observer.observe(el);
-});
-
-// ============================================
-// Parallax Effect for Hero Section
-// ============================================
-
-const heroShapes = document.querySelectorAll('.floating-shape');
-
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector('.hero');
-    const heroHeight = hero.offsetHeight;
-    
-    if (scrolled < heroHeight) {
-        heroShapes.forEach((shape, index) => {
-            const speed = 0.5 + (index * 0.1);
-            const yPos = -(scrolled * speed);
-            shape.style.transform = `translateY(${yPos}px)`;
-        });
-    }
-});
-
-// ============================================
-// Typing Effect for Hero Title (Optional)
-// ============================================
-
-function typeWriter(element, text, speed = 100) {
-    let i = 0;
-    element.textContent = '';
-    
-    function type() {
-        if (i < text.length) {
-            element.textContent += text.charAt(i);
-            i++;
-            setTimeout(type, speed);
-        }
-    }
-    
-    type();
-}
-
-// Uncomment to enable typing effect
-// const nameElement = document.querySelector('.name');
-// if (nameElement) {
-//     const originalText = nameElement.textContent;
-//     typeWriter(nameElement, originalText, 100);
-// }
-
-// ============================================
-// Form Handling (if contact form is added later)
-// ============================================
-
-// Placeholder for future contact form functionality
-function handleContactForm(event) {
-    event.preventDefault();
-    // Form handling logic here
-}
-
-// ============================================
-// Utility Functions
-// ============================================
-
-// Debounce function for performance
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
-// Optimized scroll handler
-const optimizedScrollHandler = debounce(() => {
-    highlightNavLink();
-}, 10);
-
-window.addEventListener('scroll', optimizedScrollHandler);
-
-// ============================================
-// Loading Animation
-// ============================================
-
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-    
-    // Animate hero content on load
-    const heroContent = document.querySelector('.hero-text');
-    if (heroContent) {
-        heroContent.style.opacity = '0';
-        heroContent.style.transform = 'translateY(30px)';
-        
-        setTimeout(() => {
-            heroContent.style.transition = 'all 0.8s ease-out';
-            heroContent.style.opacity = '1';
-            heroContent.style.transform = 'translateY(0)';
-        }, 100);
-    }
-});
-
-// ============================================
-// Console Welcome Message
-// ============================================
-
-console.log('%c👋 Welcome to my website!', 'color: #667eea; font-size: 20px; font-weight: bold;');
-console.log('%cInterested in collaboration? Reach out at mousaviyan.sepehr@gmail.com', 'color: #4a5568; font-size: 14px;');
-
-// ============================================
-// Performance Monitoring (Development)
-// ============================================
-
-if (window.performance) {
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            const perfData = window.performance.timing;
-            const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
-            console.log(`Page load time: ${pageLoadTime}ms`);
-        }, 0);
-    });
-}
+  window.addEventListener('resize', resize);
+  resize();
+  if (reduced) {
+    // Static frame; interaction still works without animation.
+    const redraw = () => { mix = target; if (!target) selected = null; draw(); };
+    canvas.addEventListener('pointermove', redraw);
+    canvas.addEventListener('pointerleave', redraw);
+    canvas.addEventListener('pointerdown', redraw);
+  } else {
+    // One short demo on load: pull out voice A, then let it fall back into the mixture.
+    setTimeout(() => setSel(0), 900);
+    setTimeout(() => { if (selected === 0 && !canvas.matches(':hover')) setSel(null); }, 2600);
+    requestAnimationFrame(frame);
+  }
+})();
