@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Sepehr Mousaviyan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><a class="mark" href="../">Sepehr Mousaviyan</a><nav><a href="../">home</a><a href="../cv.pdf">cv</a></nav></header>
+<main class="page">
+  <h1>Blog</h1>
+  <p class="date">Notes on hearing, perception and the models I build.</p>
+  <ul class="posts" id="list"></ul>
+</main>
+<script>
+fetch('posts.json').then(r => r.json()).then(posts => {
+  const list = document.getElementById('list');
+  if (!posts.length) { list.innerHTML = '<li><p>No posts yet.</p></li>'; return; }
+  posts.sort((a, b) => b.date.localeCompare(a.date)).forEach(p => {
+    const d = new Date(p.date + 'T12:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    list.insertAdjacentHTML('beforeend', `<li><a href="post.html?p=${p.slug}">${p.title}</a><p class="date">${d}</p><p>${p.summary || ''}</p></li>`);
+  });
+});
+</script>
+</body>
+</html>

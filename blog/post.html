@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Sepehr Mousaviyan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="marked.min.js"></script>
+</head>
+<body>
+<header class="top"><a class="mark" href="../">Sepehr Mousaviyan</a><nav><a href="./">blog</a><a href="../">home</a></nav></header>
+<main class="page">
+  <h1 id="title"></h1>
+  <p class="date" id="date"></p>
+  <article class="post" id="body"></article>
+</main>
+<script>
+const slug = new URLSearchParams(location.search).get('p');
+fetch('posts.json').then(r => r.json()).then(async posts => {
+  const p = posts.find(x => x.slug === slug);
+  if (!p) { document.getElementById('title').textContent = 'Post not found'; return; }
+  document.title = p.title + ' — Sepehr Mousaviyan';
+  document.getElementById('title').textContent = p.title;
+  document.getElementById('date').textContent = new Date(p.date + 'T12:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const md = await fetch('posts/' + p.slug + '.md').then(r => r.text());
+  document.getElementById('body').innerHTML = marked.parse(md);
+});
+</script>
+</body>
+</html>

@@ -17,6 +17,7 @@
     <span>
       <a href="#research">research</a>
       <a href="#demos">demos</a>
+      <a href="blog/" id="bloglink" hidden>blog</a>
       <a href="cv.pdf">cv</a>
     </span>
   </nav>
@@ -68,8 +69,6 @@
     <h2>demos</h2>
     <ul class="demos">
       <li><a href="demos/sound-sphere.html">Sound Sphere</a><span>Move a voice anywhere around your head. Use headphones.</span></li>
-      <li><a href="demos/grouping.html">Harmonic pop-out</a><span>Mistune one harmonic and hear it split off.</span></li>
-      <li><a href="demos/skeleton.html">Shape skeleton</a><span>Draw an outline and see its medial axis.</span></li>
     </ul>
   </section>
 </main>
@@ -80,5 +79,8 @@
   <p><a href="mailto:mousaviy@uci.edu">mousaviy@uci.edu</a></p>
 </footer>
 
+<script>
+fetch('blog/posts.json').then(r => r.json()).then(p => { if (p.length) document.getElementById('bloglink').hidden = false; }).catch(() => {});
+</script>
 </body>
 </html>
