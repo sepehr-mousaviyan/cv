@@ -52,13 +52,6 @@ p { margin: 0 0 .9rem; }
 .item { margin-bottom: 1.25rem; }
 .item p { margin: 0; color: var(--ink-2); }
 
-.poster { display: block; color: var(--ink); }
-.poster:hover { text-decoration: none; }
-.poster img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; margin-bottom: .6rem; }
-.poster:hover img { border-color: var(--blue); }
-.ptitle { display: block; font-weight: 600; }
-.pmeta { display: block; color: var(--ink-2); font-size: .95rem; }
-
 .demos { list-style: none; margin: 0; padding: 0; }
 .demos li { padding: .4rem 0; }
 .demos a { font-weight: 600; margin-right: .6rem; }
