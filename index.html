@@ -5,40 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sepehr Mousaviyan</title>
 <meta name="description" content="PhD student in Cognitive Sciences at UC Irvine studying how we hear one voice in a crowd.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <a class="mark" href="./">Sepehr Mousaviyan</a>
-  <nav>
-    <a href="#research">research</a>
-    <a href="#demos">demos</a>
-    <a href="cv.pdf">cv</a>
+<header class="hero">
+  <nav class="top">
+    <a class="mark" href="./">Sepehr Mousaviyan</a>
+    <span>
+      <a href="#research">research</a>
+      <a href="#demos">demos</a>
+      <a href="cv.pdf">cv</a>
+    </span>
   </nav>
+  <div class="title">
+    <div>
+      <h1>Sepehr Mousaviyan</h1>
+      <p class="tag">Perception, hearing, and the models in between.</p>
+      <div class="bar"></div>
+      <p class="lab">HESP Lab, UC Irvine</p>
+    </div>
+    <img class="photo" src="https://faculty.sites.uci.edu/hesplab/files/2026/09/IMG_2578.jpeg" alt="Sepehr Mousaviyan" onerror="this.remove()">
+  </div>
 </header>
 
 <main>
   <section class="about">
-    <div>
-      <h1>Sepehr Mousaviyan</h1>
-      <p class="tag">Perception, hearing, and the models in between.</p>
-      <p>I'm a PhD student in Cognitive Sciences at UC Irvine, working with Fan-Gang Zeng. I study how listeners pull one voice out of a mixture, how we combine sight and sound, and how to test AI models with the same experiments we run on people.</p>
-      <p>Before UCI, I studied computer science at Shahid Beheshti University in Tehran and worked on computer vision and machine learning.</p>
-      <p class="links">
-        <a href="mailto:mousaviy@uci.edu">mousaviy@uci.edu</a>
-        <a href="https://github.com/sepehr-mousaviyan">GitHub</a>
-        <a href="https://linkedin.com/in/sepehr-mousaviyan">LinkedIn</a>
-        <a href="cv.pdf">CV</a>
-      </p>
-    </div>
-    <img class="photo" src="photo.jpg" alt="Sepehr Mousaviyan" onerror="this.remove()">
+    <p>I'm a PhD student in Cognitive Sciences at UC Irvine, working with Fan-Gang Zeng. I study how listeners pull one voice out of a mixture, how we combine sight and sound, and how to test AI models with the same experiments we run on people.</p>
+    <p>Before UCI, I studied computer science at Shahid Beheshti University in Tehran and worked on computer vision and machine learning.</p>
+    <p class="links">
+      <a href="mailto:mousaviy@uci.edu">mousaviy@uci.edu</a>
+      <a href="https://github.com/sepehr-mousaviyan">GitHub</a>
+      <a href="https://linkedin.com/in/sepehr-mousaviyan">LinkedIn</a>
+      <a href="cv.pdf">CV</a>
+    </p>
   </section>
 
   <section>
     <h2>news</h2>
     <table class="news">
-      <tr><td>Nov 2026</td><td>Started working with the Shams Lab at UCLA on perceptual benchmarks for multimodal AI.</td></tr>
-      <tr><td>2026</td><td>Joined Fan-Gang Zeng's lab to work on auditory grouping.</td></tr>
+      <tr><td>Sep 2026</td><td>Joined Fan-Gang Zeng's <a href="https://faculty.sites.uci.edu/hesplab/">HESP Lab</a> to work on auditory scene analysis. <a href="https://faculty.sites.uci.edu/hesplab/2026/09/11/welcome-ph-d-student-sepehr-mousaviyan/">Lab announcement</a></td></tr>
       <tr><td>Jan 2025</td><td>Started my PhD at UC Irvine.</td></tr>
     </table>
   </section>
@@ -53,10 +61,6 @@
       <h3>Where grouping cues come from</h3>
       <p>Learning sound features from natural audio and reading grouping cues off which features occur together, following Młynarski &amp; McDermott (2019), then extending it to languages and voices.</p>
     </div>
-    <div class="item">
-      <h3>Do AI models combine the senses like we do?</h3>
-      <p>Running audio-visual illusions on multimodal models and fitting Bayesian causal inference to their answers. With the Shams Lab, UCLA.</p>
-    </div>
   </section>
 
   <section id="demos">
@@ -69,6 +73,10 @@
   </section>
 </main>
 
-<footer>© 2026 Sepehr Mousaviyan</footer>
+<footer>
+  <div class="bar"></div>
+  <p>Sepehr Mousaviyan<br>HESP Lab, UC Irvine</p>
+  <p><a href="mailto:mousaviy@uci.edu">mousaviy@uci.edu</a></p>
+</footer>
 </body>
 </html>
