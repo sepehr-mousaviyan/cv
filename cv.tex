@@ -1,0 +1,224 @@
+\documentclass[10pt, letterpaper]{article}
+
+\usepackage[ignoreheadfoot, top=1.4 cm, bottom=1.4 cm, left=1.4 cm, right=1.4 cm, footskip=1.0 cm]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 0, 0}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[pdftitle={Sepehr Mousaviyan - CV}, colorlinks=true, urlcolor=primaryColor]{hyperref}
+\usepackage{paracol}
+\usepackage{changepage}
+\usepackage{calc}
+\usepackage{charter}
+
+\raggedright
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\titleformat{\section}{\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm}
+
+\newenvironment{highlights}{\begin{itemize}[topsep=0.08 cm, parsep=0.08 cm, partopsep=0pt, itemsep=0pt, leftmargin=0 cm + 10pt]}{\end{itemize}}
+\newenvironment{onecolentry}{\begin{adjustwidth}{0 cm + 0.00001 cm}{0 cm + 0.00001 cm}}{\end{adjustwidth}}
+\newenvironment{twocolentry}[2][]{\onecolentry \def\secondColumn{#2} \setcolumnwidth{\fill, 4.5 cm} \begin{paracol}{2}}{\switchcolumn \raggedleft \secondColumn \end{paracol} \endonecolentry}
+
+\begin{document}
+
+\begin{center}
+    \fontsize{24 pt}{24 pt}\selectfont Sepehr Mousaviyan \\
+    \vspace{6 pt}
+    \small
+    Irvine, CA \textbar{} \href{mailto:mousaviy@uci.edu}{mousaviy@uci.edu} \textbar{} \href{https://linkedin.com/in/sepehr-mousaviyan}{LinkedIn} \textbar{} \href{https://github.com/sepehr-mousaviyan}{GitHub}
+\end{center}
+
+\section*{Research Interests}
+
+\begin{itemize}[leftmargin=*, labelsep=0.5em, itemsep=0.4em]
+    \item \textbf{Auditory Scene Analysis:} Bottom-up grouping cues in multi-talker speech, natural sound statistics, binaural hearing, and models of hearing loss and cochlear implants.
+    \item \textbf{Multisensory Perception \& AI Evaluation:} Bayesian causal inference and psychophysical benchmarks for audio-visual models.
+    \item \textbf{Representation Learning for Audio \& Vision:} Sparse coding, self-supervised audio encoders, transformer probing, and structural shape priors for unsupervised segmentation.
+    \item \textbf{Computational Vision:} Medial-axis shape representation, contour grouping, and mathematical models of perception.
+\end{itemize}
+
+\section{Education}
+\begin{twocolentry}{\textbf{Jan 2025 -- Present}}
+    \textbf{University of California, Irvine} \\ Ph.D. in Cognitive Sciences (expected June 2029)
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{GPA: 3.89/4.0} \textbar{} Advisors: \textbf{Dr. Fan-Gang Zeng} (primary), Dr. Bruce Berg (secondary).
+        \item Coursework: Statistical Learning, Auditory Neuroscience, Computer Vision.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\textbf{Sep 2020 -- June 2024}}
+    \textbf{Shahid Beheshti University} \\ B.Sc. in Computer Science (GPA: 3.82/4.0)
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{Thesis:} Facial Emotion Recognition and Gaze Estimation using Vision Transformers (ViT).
+        \item \textbf{Honors:} Ranked in the \textbf{Top 1\%} of the National University Entrance Exam (2020); Physics Olympiad Participant (2018--19).
+        \item \textbf{Distinction:} Alumnus of \textbf{Allame Helli High School} (National Organization for Development of Exceptional Talents - NODET).
+    \end{highlights}
+\end{onecolentry}
+
+\section{Research Experience}
+\begin{twocolentry}{\textbf{2026 -- Present}}
+    \textbf{Graduate Researcher} \\ Zeng Lab, UC Irvine \textbar{} \textit{Advisor: Dr. F.-G. Zeng}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Built a pipeline measuring bottom-up grouping cues (harmonicity, onset synchrony, envelope coherence, spectral proximity) as predictors of source identity in multi-talker speech; validated on LibriSpeech and FSDD. Extending to binaural cues, auditory-nerve front ends, hearing loss and cochlear implants.
+        \item Testing whether adding distortion products improves hearing-aid users' speech-in-noise performance, starting from a replication of Rallapalli et al. (2026, \textit{Ear and Hearing}).
+        \item Relating NIH Toolbox cognitive scores to speech reception thresholds in steady noise vs.\ babble. Mentoring undergraduate researchers.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\textbf{2026 -- Present}}
+    \textbf{Research Collaborator} \\ Shams Lab, UCLA \textbar{} \textit{PI: Dr. L. Shams}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Perceptual benchmark for multimodal AI: running human audio-visual paradigms (sound-induced flash illusion, count conflict) on open-weight omni models and fitting Bayesian causal inference to their behavior.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\textbf{2025 -- 2026}}
+    \textbf{Graduate Research Assistant} \\ ViPER Lab, UC Irvine \textbar{} \textit{Advisor: Dr. Z. Pizlo}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Developed computational frameworks for \textbf{Shape Perception}, modeling hierarchical contour grouping using structural priors (symmetry, closure) and zero-shot efficient segmentation.
+        \item Collaborated on multi-institutional vision research with Dr. S. Dickinson (U of Toronto), Dr. K. Siddiqi (McGill), Dr. D. Walther (U of Toronto), and Dr. M. Tangemann.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\textbf{4 Months (2023 -- 2024)}}
+    \textbf{Computer Vision Research Assistant} \\ Institute for Research in Fundamental Sciences (IPM) \textbar{} \textit{Supervisor: Dr. Z. Rezvani}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Designed deep learning vision pipelines tracking affective metrics and continuous emotional shifts using facial imagery data; integrated multi-stream facial landmark sequences with non-infrared camera gaze estimation.
+    \end{highlights}
+\end{onecolentry}
+
+\section{Publications \& Presentations}
+\begin{twocolentry}{\textbf{Dec 2023}}
+    \textbf{Online AI-Based Platform for Comprehensive Cognitive Evaluation} \\ \textit{12th Basic and Clinical Neuroscience Congress}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textit{Authors:} Z. Rezvani, \textbf{S. Mousaviyan}, D. Azimi, P. Jabbari.
+        \item Deep multimodal framework using \textbf{Vision Transformers (ViT)} to classify facial emotion dynamics in continuous \textbf{Valence and Arousal} space, with webcam \textbf{eye tracking} for gaze-contingent psychophysical data capture.
+    \end{highlights}
+\end{onecolentry}
+
+\section{Selected Projects}
+\begin{twocolentry}{\textbf{2026}}
+    \textbf{Grouping Statistics and Voices}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Replicated Młynarski \& McDermott (2019, \textit{PNAS}): convolutional sparse coding on cochleagrams, with grouping cues learned from feature co-occurrence (0.83 held-out vs.\ the paper's 0.81). Extended to sound classes, English vs.\ Mandarin, and voice identity, separating speaker cues from microphone effects across 84 dictionaries and 11,456 features.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\textbf{2026}}
+    \textbf{Probing AVES Layer by Layer}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Linear probes on all 12 layers of bio- vs.\ non-bio-pretrained AVES (HuBERT-style) on Watkins marine mammals and ESC-50: both far above MFCCs (0.89 vs.\ 0.70 on Watkins), with no reliable bio advantage.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\href{https://github.com/sepehr-mousaviyan/HuCT}{\textbf{GitHub}}}
+    \textbf{HuCT: Benchmarking Human Contour Tracking}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Web platform (Flask) that generates jittered polygons with distractors, records subjects tracing them, and scores coverage and deviation against human baselines.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\textbf{2025}}
+    \textbf{Bayesian Medial Axis Pruning \& Zero-Shot Segmentation}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Bayesian pruning of noise-induced branches in Voronoi-initialized Medial Axis Transform skeletons, used for contour-based object decomposition without pixel-wise labels.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\href{https://github.com/sepehr-mousaviyan/3D-Object-Reconstruction-with-Photometric-Stereo}{\textbf{GitHub}}}
+    \textbf{3D Object Reconstruction with Photometric Stereo}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Multi-view reconstruction on DiLiGenT-MV with SIFT matching, RANSAC alignment and depth maps.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\href{https://github.com/sepehr-mousaviyan/Movie_Recommender}{\textbf{GitHub}}}
+    \textbf{Movie Recommender} \textbar{} \href{https://github.com/sepehr-mousaviyan/Football-Transfer-Market-Data-Analysis}{\textbf{Football Transfer Market}} \textbar{} \href{https://github.com/sepehr-mousaviyan/Jeez-Massanger}{\textbf{Jeez-Messenger}}
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Recommender deployed on Hugging Face Spaces; regression models of player valuation; multi-client socket chat in Java.
+    \end{highlights}
+\end{onecolentry}
+
+\section{Professional Experience}
+\begin{twocolentry}{\textbf{Sep 2024 -- Dec 2024}}
+    \textbf{Machine Learning Engineer \& Project Lead} \\ ArianData
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Led development of a real-time anomaly detection and quality control system for manufacturing assembly lines.
+        \item Prototyped a clinical research assistant chatbot by fine-tuning Llama 2.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\textbf{Summer 2023}}
+    \textbf{HPC Software Engineer Intern} \\ HPC Center, Institute for Research in Fundamental Sciences (IPM)
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Containerized the open-source \textbf{BOINC} framework with Docker for headless, high-throughput batch job submission.
+    \end{highlights}
+\end{onecolentry}
+
+\begin{twocolentry}{\textbf{Feb 2020 -- Sep 2020}}
+    \textbf{Backend Developer} \\ WebHouse
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item Enterprise web applications with .NET, C\# and Kentico CMS; database schemas and query optimization.
+    \end{highlights}
+\end{onecolentry}
+
+\section{Teaching \& Service}
+\begin{twocolentry}{\textbf{2021 -- Present}}
+    \textbf{Teaching Assistant} \\ University of California, Irvine \& SBU
+\end{twocolentry}
+\begin{onecolentry}
+    \begin{highlights}
+        \item \textbf{UCI (2026):} MATLAB Programming, Cognitive Robotics using Python, Introduction to Sociocultural Anthropology (ANTHRO 2A).
+        \item \textbf{SBU (2021--2023):} Fundamentals of Programming (2 terms), Advanced Programming (Java/OOP), Databases; 60+ students.
+        \item \textbf{Service:} Cultural Head, Society of Iranian Graduate Students, UCI (2025--26); Student Coordinator, UCI Zot Exchange (2026).
+    \end{highlights}
+\end{onecolentry}
+
+\section{Technical Skills}
+\begin{onecolentry}
+    \textbf{Languages \& Frameworks:} Python (PyTorch, TensorFlow, NumPy, SciPy, scikit-learn, OpenCV), MATLAB, C/C++, Java, .NET (C\#), Django, SQL, JavaScript (Web Audio). \\
+    \textbf{Tools:} Docker, Git, Linux GPU and HPC environments. \\
+    \textbf{Methods:} Psychophysics, auditory modeling, sparse coding, self-supervised audio models, Vision Transformers, Bayesian inference, shape analysis (MAT).
+\end{onecolentry}
+
+\end{document}

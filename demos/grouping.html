@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hear a harmonic pop out — Sepehr Mousaviyan</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><a class="mark" href="../">Sepehr Mousaviyan</a><nav><a href="../#demos">All demos</a></nav></header>
+<main class="demo" id="main">
+  <h1>Hear a harmonic pop out</h1>
+  <p>A voice is a stack of harmonics, all whole-number multiples of one fundamental. Your auditory system uses that regularity to fuse them into one sound. Break it for a single harmonic, by mistuning it or starting it early, and it splits off as a separate tone.</p>
+  <canvas class="stage" id="plot" aria-label="Harmonics of the tone over time; the target harmonic is highlighted"></canvas>
+  <div class="controls">
+    <label>Fundamental <output id="f0o"></output><input id="f0" type="range" min="100" max="300" step="5" value="200"></label>
+    <label>Target harmonic <output id="ko"></output><input id="k" type="range" min="2" max="8" step="1" value="4"></label>
+    <label>Mistuning <output id="mo"></output><input id="m" type="range" min="0" max="8" step="0.5" value="0"></label>
+    <label>Starts early by <output id="lo"></output><input id="l" type="range" min="0" max="300" step="10" value="0"></label>
+  </div>
+  <div class="buttons">
+    <button id="play">Play tone</button>
+    <button id="ab" class="ghost">Play in tune, then as set</button>
+    <button id="solo" class="ghost">Play target harmonic alone</button>
+  </div>
+  <p class="note">Most people start hearing a separate tone at about 3% mistuning, or with a head start of 100 ms or more. Keep the volume low.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const N = 10, DUR = 0.9;
+let ac;
+const p = () => ({ f0: +$('f0').value, k: +$('k').value, m: +$('m').value, l: +$('l').value / 1000 });
+
+function tone(t0, { f0, k, m, l }, only) {
+  const out = ac.createGain();
+  out.gain.value = 0.12;
+  out.connect(ac.destination);
+  for (let h = 1; h <= N; h++) {
+    if (only && h !== k) continue;
+    const target = h === k, start = t0 + (target ? 0 : l), end = t0 + l + DUR;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = h * f0 * (target ? 1 + m / 100 : 1);
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(1 / Math.sqrt(h), start + 0.01);
+    g.gain.setValueAtTime(1 / Math.sqrt(h), end - 0.02);
+    g.gain.linearRampToValueAtTime(0, end);
+    o.connect(g).connect(out);
+    o.start(start); o.stop(end + 0.05);
+  }
+  return l + DUR;
+}
+const ready = () => { ac = ac || new AudioContext(); ac.resume(); return ac.currentTime + 0.05; };
+$('play').onclick = () => tone(ready(), p());
+$('solo').onclick = () => tone(ready(), { ...p(), l: 0 }, true);
+$('ab').onclick = () => { const t = ready(); tone(t + tone(t, { ...p(), m: 0, l: 0 }) + 0.4, p()); };
+
+const cv = $('plot'), cx = cv.getContext('2d'), css = getComputedStyle(document.documentElement);
+const col = v => css.getPropertyValue(v).trim();
+function draw() {
+  const { f0, k, m, l } = p();
+  $('f0o').textContent = f0 + ' Hz'; $('ko').textContent = k; $('mo').textContent = m + '%'; $('lo').textContent = l * 1000 + ' ms';
+  const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.clearRect(0, 0, W, H);
+  const fmax = (N + 1) * f0, T = 0.3 + DUR, x = t => 40 + (t / T) * (W - 140), y = f => H - 16 - (f / fmax) * (H - 32);
+  cx.font = '12px ' + col('--sans'); cx.fillStyle = col('--muted');
+  cx.fillText('freq', 4, 14); cx.fillText('time', W - 40, H - 2);
+  for (let h = 1; h <= N; h++) {
+    const target = h === k, f = h * f0 * (target ? 1 + m / 100 : 1);
+    cx.fillStyle = target ? col('--voice-b') : col('--ink');
+    cx.globalAlpha = target ? 1 : 0.75;
+    cx.fillRect(x(target ? 0.3 - l : 0.3), y(f) - (target ? 2 : 1.5), x(0.3 + DUR) - x(target ? 0.3 - l : 0.3), target ? 4 : 3);
+    if (target) cx.fillText('harmonic ' + h, x(0.3 + DUR) + 10, y(f) + 4);
+  }
+  cx.globalAlpha = 1;
+}
+['f0', 'k', 'm', 'l'].forEach(id => $(id).addEventListener('input', draw));
+addEventListener('resize', draw);
+draw();
+</script>
+</body>
+</html>

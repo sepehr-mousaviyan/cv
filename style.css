@@ -1,0 +1,63 @@
+:root {
+  --ink: #222;
+  --muted: #6b6b6b;
+  --rule: #e4e4e4;
+  --accent: #2b59c3;
+  --voice-a: #2b59c3;
+  --voice-b: #b23a6e;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top, main, footer, .demo { max-width: 46rem; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+.top { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); max-width: none; }
+.top nav { display: flex; gap: 1.25rem; }
+.top nav a, .mark { color: var(--ink); }
+.mark { font-weight: 600; }
+
+section { margin: 2.75rem 0; }
+h1 { font-size: 2.3rem; font-weight: 600; line-height: 1.1; margin: 0; }
+h2 { font-size: 1.15rem; font-weight: 600; color: var(--accent); margin: 0 0 .9rem; }
+h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .2rem; }
+p { margin: 0 0 .9rem; }
+
+.about { display: flex; gap: 2rem; align-items: flex-start; margin-top: 3rem; }
+.tag { color: var(--muted); margin: .35rem 0 1.4rem; }
+.photo { width: 11rem; height: 11rem; object-fit: cover; border-radius: 4px; flex: none; }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+
+.news { border-collapse: collapse; }
+.news td { padding: .35rem 0; vertical-align: top; }
+.news td:first-child { color: var(--muted); white-space: nowrap; padding-right: 1.5rem; }
+
+.item { margin-bottom: 1.25rem; }
+.item p { margin: 0; }
+
+.demos { list-style: none; margin: 0; padding: 0; }
+.demos li { padding: .4rem 0; }
+.demos a { font-weight: 600; margin-right: .6rem; }
+.demos span { color: var(--muted); }
+
+footer { color: var(--muted); font-size: .85rem; padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--rule); }
+
+.demo { padding-top: 2rem; padding-bottom: 3rem; }
+.demo h1 { margin-bottom: 1rem; }
+.stage { display: block; width: 100%; height: 22rem; margin: 1.5rem 0 1rem; border: 1px solid var(--rule); touch-action: none; }
+.controls { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); font-size: .95rem; }
+.controls label { display: grid; gap: .3rem; }
+.controls output { color: var(--muted); }
+.controls input[type=range] { width: 100%; accent-color: var(--accent); }
+.buttons { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1rem 0; }
+button { font: 600 .95rem var(--sans); padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; }
+button.ghost { background: #fff; color: var(--accent); }
+.note { font-size: .875rem; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .about { flex-direction: column-reverse; }
+  .photo { width: 8rem; height: 8rem; }
+}
