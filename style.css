@@ -1,8 +1,8 @@
 :root {
-  --dark: #4b5563;
+  --dark: #4d5a23;
   --on-dark: #ffffff;
   --on-dark-2: #d4d7dd;
-  --on-dark-3: #aeb3bc;
+  --on-dark-3: #cdd3cf;
   --ink: #1a1a1a;
   --ink-2: #555;
   --muted: #8a8a8a;
@@ -61,7 +61,7 @@ p { margin: 0 0 .9rem; }
 
 .demos { list-style: none; margin: 0; padding: 0; }
 .demos li { padding: .4rem 0; }
-.demos a { font-weight: 600; margin-right: .6rem; }
+.demos a { font-weight: 600; margin-right: .35rem; }
 .demos span { color: var(--ink-2); }
 
 footer { margin-top: 4rem; padding: 2.5rem 0 3rem; }
