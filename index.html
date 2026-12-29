@@ -57,6 +57,11 @@
     </table>
   </section>
 
+  <section id="blog" hidden>
+    <h2>blog</h2>
+    <ul class="posts" id="latest"></ul>
+  </section>
+
   <section id="research" hidden>
     <h2>research</h2>
     <div class="item">
@@ -89,7 +94,15 @@
 </footer>
 
 <script>
-fetch('blog/posts.json').then(r => r.json()).then(p => { if (p.length) document.getElementById('bloglink').hidden = false; }).catch(() => {});
+fetch('blog/posts.json').then(r => r.json()).then(p => {
+  if (!p.length) return;
+  document.getElementById('bloglink').hidden = false;
+  document.getElementById('blog').hidden = false;
+  p.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).forEach(x => {
+    const d = new Date(x.date + 'T12:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('latest').insertAdjacentHTML('beforeend', `<li><a href="blog/post.html?p=${x.slug}">${x.title}</a><p class="date">${d}</p><p>${x.summary || ''}</p></li>`);
+  });
+}).catch(() => {});
 </script>
 </body>
 </html>
